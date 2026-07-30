@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080808;
+  --foreground: #f4f4f5;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-bebas: var(--font-bebas-neue), sans-serif;
+  --font-archivo: var(--font-archivo-black), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-sans: var(--font-sans);
+  --font-bebas: var(--font-bebas);
+  --font-archivo: var(--font-archivo);
+  --color-primary: #ccff00; /* Neon Lime / Yellow */
+  --color-orange-accent: #ff5500; /* Neon Orange */
+  --color-carbon-dark: #0a0a0a;
+  --color-carbon-gray: #121212;
+  --color-carbon-light: #1c1c1e;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
 }
+
+/* Custom Utilities for Premium Look */
+.neon-glow {
+  box-shadow: 0 0 15px rgba(204, 255, 0, 0.4);
+}
+
+.neon-glow-orange {
+  box-shadow: 0 0 15px rgba(255, 85, 0, 0.4);
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+/* Carbon grid background */
+.carbon-grid {
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.03) 1px, transparent 0),
+    linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px, 120px 120px;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
