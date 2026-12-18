@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Bike, Sparkles, Wrench, ArrowUpRight } from "lucide-react";
-import { siteConfig } from "../config";
 
 export default function Services() {
   const services = [
@@ -101,14 +100,12 @@ export default function Services() {
 
               <div className="mt-8 pt-4">
                 <a
-                  href={siteConfig.waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#gallery"
                   className={`inline-flex items-center gap-1 text-xs font-bold uppercase tracking-widest ${
                     service.accent === "primary" ? "text-primary hover:text-primary/80" : "text-orange-accent hover:text-orange-accent/80"
                   } transition-colors`}
                 >
-                  Pesan Layanan
+                  Lihat Contoh Rakitan
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>

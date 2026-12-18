@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ShieldCheck, Zap, Compass } from "lucide-react";
 
@@ -28,68 +29,26 @@ export default function About() {
       <div className="absolute top-1/2 right-0 w-80 h-80 rounded-full bg-primary/5 blur-[80px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-        {/* Left Side: Technical Bicycle Blueprint SVG */}
+        {/* Left Side: Studio Frame Build Photo */}
         <div className="lg:col-span-5 relative flex justify-center items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full aspect-square max-w-[400px] border border-zinc-900 bg-zinc-950 p-8 rounded-lg relative flex flex-col justify-center items-center shadow-2xl overflow-hidden group"
+            className="w-full aspect-square max-w-[400px] border border-zinc-900 bg-zinc-950 rounded-lg relative shadow-2xl overflow-hidden group"
           >
-            {/* Grid Pattern inside box */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:10px_10px]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none" />
-
-            {/* Glowing Blueprint SVG */}
-            <svg
-              viewBox="0 0 200 150"
-              fill="none"
-              stroke="currentColor"
-              className="w-full h-auto text-zinc-800 transition-colors duration-500 group-hover:text-primary/30"
-              strokeWidth="0.75"
-              strokeDasharray="2 2"
-            >
-              {/* Ground line */}
-              <line x1="10" y1="130" x2="190" y2="130" stroke="#1f2937" strokeWidth="1" strokeDasharray="none" />
-              
-              {/* Wheels */}
-              <circle cx="45" cy="100" r="30" stroke="#27272a" strokeWidth="1" />
-              <circle cx="45" cy="100" r="3" fill="#ccff00" stroke="none" />
-              <circle cx="155" cy="100" r="30" stroke="#27272a" strokeWidth="1" />
-              <circle cx="155" cy="100" r="3" fill="#ccff00" stroke="none" />
-
-              {/* Rear stays */}
-              <line x1="45" y1="100" x2="80" y2="100" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="none" /> {/* Chainstay */}
-              <line x1="45" y1="100" x2="90" y2="50" stroke="#4b5563" /> {/* Seatstay */}
-
-              {/* Main triangle */}
-              <line x1="80" y1="100" x2="90" y2="50" stroke="#4b5563" /> {/* Seat tube */}
-              <line x1="80" y1="100" x2="140" y2="50" stroke="#4b5563" /> {/* Downtube */}
-              <line x1="90" y1="50" x2="138" y2="50" stroke="#4b5563" /> {/* Top tube */}
-              
-              {/* Headtube and Fork */}
-              <line x1="138" y1="50" x2="142" y2="70" stroke="#ff5500" strokeWidth="1.2" strokeDasharray="none" /> {/* Headtube */}
-              <line x1="140" y1="50" x2="155" y2="100" stroke="#4b5563" /> {/* Fork */}
-              
-              {/* Handlebar & stem */}
-              <path d="M 138,50 L 134,44 L 126,44 L 126,48" stroke="#ccff00" strokeWidth="1" strokeDasharray="none" />
-              
-              {/* Crankset & Chainring */}
-              <circle cx="80" cy="100" r="12" stroke="#ccff00" strokeWidth="1" />
-              <line x1="80" y1="100" x2="72" y2="84" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="none" />
-              
-              {/* Chain */}
-              <line x1="80" y1="88" x2="155" y2="100" stroke="#ccff00" strokeWidth="0.5" />
-              <line x1="80" y1="112" x2="155" y2="100" stroke="#ccff00" strokeWidth="0.5" />
-
-              {/* Saddle & seatpost */}
-              <line x1="90" y1="50" x2="93" y2="35" stroke="#ccff00" strokeWidth="1.5" strokeDasharray="none" />
-              <path d="M 86,35 L 102,35 L 98,32" stroke="#4b5563" strokeWidth="1" fill="#18181b" />
-            </svg>
+            <Image
+              src="/images/about-bike.jpg"
+              alt="Track & Gear Custom precise fixed-gear frame build side profile"
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes="(max-width: 1024px) 100vw, 400px"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 pointer-events-none" />
 
             {/* Technical labeling */}
-            <div className="absolute top-4 left-4 font-mono text-[9px] text-zinc-500 tracking-wider">
+            <div className="absolute top-4 left-4 font-mono text-[9px] text-zinc-400 tracking-wider">
               GEOMETRY SCHEMATIC V1.0b // TRACK
             </div>
             <div className="absolute bottom-4 right-4 font-mono text-[9px] text-primary tracking-wider">
@@ -112,7 +71,7 @@ export default function About() {
               <span className="text-primary italic">MENGUTAMAKAN KARAKTER.</span>
             </h3>
             <p className="mt-6 text-zinc-400 leading-relaxed max-w-xl text-sm sm:text-base">
-              Berawal dari kecintaan terhadap budaya velodrome dan kecepatan di jalanan urban, **Track & Gear Custom** didirikan untuk merakit sepeda fixed-gear yang tidak hanya indah dipandang, tetapi memiliki presisi berkendara yang murni. Kami merancang setiap sepeda secara khusus menyesuaikan berat badan, tinggi badan, dan gaya berkendara penggunanya.
+              Berawal dari kecintaan terhadap budaya velodrome dan kecepatan di jalanan urban, <span className="text-white font-semibold">Track & Gear Custom</span> didirikan untuk merakit sepeda fixed-gear yang tidak hanya indah dipandang, tetapi memiliki presisi berkendara yang murni. Kami merancang setiap sepeda secara khusus menyesuaikan berat badan, tinggi badan, dan gaya berkendara penggunanya.
             </p>
           </motion.div>
 

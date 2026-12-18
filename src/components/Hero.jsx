@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { MessageCircle, ArrowRight } from "lucide-react";
-import { siteConfig } from "../config";
+import { Layers, ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -62,19 +61,17 @@ export default function Hero() {
             className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
           >
             <a
-              href={siteConfig.waLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#gallery"
               className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-sm bg-primary text-black hover:bg-primary/95 font-bold tracking-wider uppercase transition-all duration-300 neon-glow hover:scale-[1.02]"
             >
-              <MessageCircle className="w-5 h-5 fill-current" />
-              Konsultasi Sekarang
+              <Layers className="w-5 h-5" />
+              Lihat Portfolio
             </a>
             <a
-              href="#gallery"
+              href="#about"
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-sm border border-zinc-800 bg-zinc-950/30 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold tracking-wider uppercase transition-colors"
             >
-              Lihat Hasil Rakitan
+              Tentang Kami
               <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { siteConfig } from "../config";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,12 +59,10 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden md:block">
           <a
-            href={siteConfig.waLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#gallery"
             className="flex items-center gap-1.5 px-5 py-2.5 rounded-sm border border-primary text-primary hover:bg-primary hover:text-black font-semibold text-xs tracking-wider uppercase transition-all duration-300 hover:neon-glow"
           >
-            Konsultasi
+            Portfolio
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -97,13 +94,11 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href={siteConfig.waLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#gallery"
             onClick={() => setIsOpen(false)}
             className="w-full flex items-center justify-center gap-2 mt-2 px-6 py-3 rounded-sm bg-primary text-black hover:bg-primary/90 font-bold text-sm tracking-wider uppercase transition-colors"
           >
-            Konsultasi Sekarang
+            Lihat Portfolio
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>

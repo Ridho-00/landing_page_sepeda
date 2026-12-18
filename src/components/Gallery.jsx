@@ -14,7 +14,6 @@ export default function Gallery() {
       title: "Matte Carbon Track Build",
       category: "Full Custom Build",
       src: "/images/hero-bike.png",
-      isImage: true,
       specs: [
         "Frame: T&G Carbon Aero 52cm",
         "Wheelset: Carbon Rim 60mm with Miche Primato Hubs",
@@ -26,8 +25,7 @@ export default function Gallery() {
       id: 2,
       title: "Precise Cog & Hub Alignment",
       category: "Drivetrain",
-      svgType: "hub",
-      isImage: false,
+      src: "/images/gallery-hub.jpg",
       specs: [
         "Hub: Phil Wood High Flange Track 32H",
         "Cog: Euro-Asia Imports Gold Medal Pro 17T",
@@ -39,8 +37,7 @@ export default function Gallery() {
       id: 3,
       title: "Lugged Steel Frame Details",
       category: "Custom Painting",
-      svgType: "frame",
-      isImage: false,
+      src: "/images/gallery-frame.jpg",
       specs: [
         "Material: Columbus Spirit HSS Tubing",
         "Fork: Custom Crown Lugged Steel 1-1/8\"",
@@ -52,8 +49,7 @@ export default function Gallery() {
       id: 4,
       title: "Stiff Crankset Assembly",
       category: "Part Upgrades",
-      svgType: "crank",
-      isImage: false,
+      src: "/images/gallery-crank.jpg",
       specs: [
         "Crankset: Sugino 75 DD2 Direct Drive 165mm",
         "Chainring: Sugino Zen 51T CNC Black",
@@ -62,59 +58,6 @@ export default function Gallery() {
       ],
     },
   ];
-
-  const renderSVGPlaceholder = (type, highlightColor = "#ccff00") => {
-    switch (type) {
-      case "hub":
-        return (
-          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-zinc-700 bg-zinc-950 p-12 transition-all group-hover:scale-105 duration-700">
-            <circle cx="50" cy="50" r="35" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-            <circle cx="50" cy="50" r="22" stroke="currentColor" strokeWidth="1" />
-            <circle cx="50" cy="50" r="12" stroke={highlightColor} strokeWidth="1.5" />
-            {Array.from({ length: 16 }).map((_, i) => {
-              const angle = (i * Math.PI) / 8;
-              const x1 = (50 + 22 * Math.cos(angle)).toFixed(4);
-              const y1 = (50 + 22 * Math.sin(angle)).toFixed(4);
-              const x2 = (50 + 35 * Math.cos(angle + 0.1)).toFixed(4);
-              const y2 = (50 + 35 * Math.sin(angle + 0.1)).toFixed(4);
-              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="0.5" />;
-            })}
-            <circle cx="50" cy="50" r="4" fill="#080808" stroke={highlightColor} strokeWidth="1.5" />
-          </svg>
-        );
-      case "frame":
-        return (
-          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-zinc-700 bg-zinc-950 p-12 transition-all group-hover:scale-105 duration-700">
-            <path d="M 20,75 L 50,75 L 60,35 L 20,75" stroke="currentColor" strokeWidth="1" />
-            <path d="M 50,75 L 90,35 L 60,35" stroke="currentColor" strokeWidth="1" />
-            <path d="M 60,35 L 63,20" stroke={highlightColor} strokeWidth="1.5" />
-            <line x1="56" y1="20" x2="70" y2="20" stroke={highlightColor} strokeWidth="1.5" />
-            <circle cx="20" cy="75" r="8" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 2" />
-            <circle cx="90" cy="35" r="8" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 2" />
-          </svg>
-        );
-      case "crank":
-        return (
-          <svg viewBox="0 0 100 100" fill="none" className="w-full h-full text-zinc-700 bg-zinc-950 p-12 transition-all group-hover:scale-105 duration-700">
-            <circle cx="50" cy="50" r="28" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
-            <circle cx="50" cy="50" r="20" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="50" cy="50" r="6" fill="#080808" stroke={highlightColor} strokeWidth="1.5" />
-            <line x1="50" y1="50" x2="50" y2="15" stroke={highlightColor} strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="50" cy="15" r="2.5" fill="#080808" stroke={highlightColor} strokeWidth="1.5" />
-            {Array.from({ length: 5 }).map((_, i) => {
-              const angle = (i * 2 * Math.PI) / 5;
-              const x1 = (50 + 6 * Math.cos(angle)).toFixed(4);
-              const y1 = (50 + 6 * Math.sin(angle)).toFixed(4);
-              const x2 = (50 + 20 * Math.cos(angle)).toFixed(4);
-              const y2 = (50 + 20 * Math.sin(angle)).toFixed(4);
-              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="1" />;
-            })}
-          </svg>
-        );
-      default:
-        return null;
-    }
-  };
 
   return (
     <section id="gallery" className="py-24 bg-[#0a0a0a] relative overflow-hidden">
@@ -164,22 +107,15 @@ export default function Gallery() {
               onClick={() => setSelectedItem(item)}
               className="group relative aspect-square border border-zinc-900 bg-zinc-950/30 rounded-sm overflow-hidden cursor-pointer hover:border-zinc-700 transition-colors shadow-lg"
             >
-              {/* Rendering Image or custom SVG based on availability */}
-              {item.isImage ? (
-                <div className="relative w-full h-full overflow-hidden">
-                  <Image
-                    src={item.src}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                </div>
-              ) : (
-                <div className="relative w-full h-full flex items-center justify-center bg-zinc-950 overflow-hidden">
-                  {renderSVGPlaceholder(item.svgType)}
-                </div>
-              )}
+              <div className="relative w-full h-full overflow-hidden">
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+              </div>
 
               {/* Hover overlay info */}
               <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
@@ -225,20 +161,14 @@ export default function Gallery() {
               </button>
 
               {/* Visual Side */}
-              <div className="relative aspect-square md:aspect-auto md:h-full bg-zinc-950 border-b md:border-b-0 md:border-r border-zinc-900 flex items-center justify-center overflow-hidden">
-                {selectedItem.isImage ? (
-                  <Image
-                    src={selectedItem.src}
-                    alt={selectedItem.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center p-8 bg-zinc-950">
-                    {renderSVGPlaceholder(selectedItem.svgType, "#ff5500")}
-                  </div>
-                )}
+              <div className="relative aspect-square md:aspect-auto md:h-full md:min-h-[360px] bg-zinc-950 border-b md:border-b-0 md:border-r border-zinc-900 flex items-center justify-center overflow-hidden">
+                <Image
+                  src={selectedItem.src}
+                  alt={selectedItem.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
               </div>
 
               {/* Specs Side */}

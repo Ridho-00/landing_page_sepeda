@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, ArrowRight } from "lucide-react";
+import { Layers, ArrowRight } from "lucide-react";
 import { siteConfig } from "../config";
 
 export default function CTA() {
@@ -33,22 +33,20 @@ export default function CTA() {
             </h2>
             
             <p className="text-zinc-400 text-sm sm:text-base mt-6 leading-relaxed max-w-lg mx-auto">
-              Konsultasikan frame, ukuran fitting, dan pemilihan rasio gigi yang paling cocok dengan kebutuhan riding harianmu secara gratis.
+              Jelajahi koleksi rakitan custom, detail frame, dan konfigurasi drivetrain pilihan yang telah kami kerjakan.
             </p>
             
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a
-                href={siteConfig.waLink}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#gallery"
                 className="flex items-center justify-center gap-2 px-8 py-4 rounded-sm bg-primary text-black hover:bg-primary/95 font-bold tracking-wider uppercase transition-all duration-300 neon-glow hover:scale-[1.02] w-full sm:w-auto"
               >
-                <MessageCircle className="w-5 h-5 fill-current" />
-                Mulai Konsultasi (WA)
+                <Layers className="w-5 h-5" />
+                Jelajahi Galeri
               </a>
               
               <a
-                href="https://instagram.com/trackgear.custom"
+                href={siteConfig.instagramLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 px-8 py-4 rounded-sm border border-zinc-800 bg-zinc-900/10 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold tracking-wider uppercase transition-all duration-300 w-full sm:w-auto"
